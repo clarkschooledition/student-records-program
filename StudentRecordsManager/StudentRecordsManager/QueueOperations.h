@@ -5,8 +5,49 @@
 
 namespace StudentRecordsCore {
 
-bool enqueueStudent(DataStore& store, int id);
-bool dequeueStudent(DataStore& store, Student* removedStudent = nullptr);
-std::vector<Student> getQueuedStudents(const DataStore& store);
+inline bool enqueueStudent(DataStore& store, int id) {
+	Node* student = store.findStudent(id);
+	if (student == nullptr) {
+		return false;
+	}
+
+	QueueNode* newNode = new QueueNode(student->data);
+	if (store.rearNode == nullptr) {
+		store.frontNode = store.rearNode = newNode;
+	}
+	else {
+		store.rearNode->next = newNode;
+		store.rearNode = newNode;
+	}
+
+	return true;
+}
+
+inline bool dequeueStudent(DataStore& store, Student* removedStudent = nullptr) {
+	if (store.frontNode == nullptr) {
+		return false;
+	}
+
+	QueueNode* node = store.frontNode;
+	if (removedStudent != nullptr) {
+		*removedStudent = node->data;
+	}
+	store.frontNode = node->next;
+	if (store.frontNode == nullptr) {
+		store.rearNode = nullptr;
+	}
+	delete node;
+	return true;
+}
+
+inline std::vector<Student> getQueuedStudents(const DataStore& store) {
+	std::vector<Student> students;
+	const QueueNode* current = store.frontNode;
+	while (current != nullptr) {
+		students.push_back(current->data);
+		current = current->next;
+	}
+	return students;
+}
 
 }

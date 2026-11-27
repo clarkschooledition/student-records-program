@@ -88,11 +88,11 @@ namespace StudentRecordsManager {
 	private: System::Windows::Forms::DataGridView^ dt_serviceQueue;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ rcol_ID;
 	private: System::Windows::Forms::DataGridViewTextBoxColumn^ rcol_lastName;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_no;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_id;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_lastName;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_Course;
-	private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
+
+
+
+
+
 	private: System::Windows::Forms::Button^ btn_addQueue;
 
 
@@ -138,12 +138,25 @@ namespace StudentRecordsManager {
 		int functionMode;
 		int searchAlgorithm;
 		StudentRecordsCore::DataStore* records;
+	private: System::Windows::Forms::Button^ btn_sortById;
+	private: System::Windows::Forms::Button^ btn_sortByLastName;
+	private: System::Windows::Forms::Button^ btn_sortByGpa;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_studentId;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_firstName;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_middleInitial;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_lastName;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_Course;
 private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
+private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_no;
+private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_id;
+private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_lastName;
+private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_Course;
+private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
+
+
+
+
+
 
 
 
@@ -164,6 +177,9 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 		void InitializeComponent(void)
 		{
 			this->ui_studentsTable = (gcnew System::Windows::Forms::GroupBox());
+			this->btn_sortByGpa = (gcnew System::Windows::Forms::Button());
+			this->btn_sortByLastName = (gcnew System::Windows::Forms::Button());
+			this->btn_sortById = (gcnew System::Windows::Forms::Button());
 			this->dt_studentTable = (gcnew System::Windows::Forms::DataGridView());
 			this->col_studentId = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->col_firstName = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
@@ -215,6 +231,9 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			// 
 			this->ui_studentsTable->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left));
+			this->ui_studentsTable->Controls->Add(this->btn_sortByGpa);
+			this->ui_studentsTable->Controls->Add(this->btn_sortByLastName);
+			this->ui_studentsTable->Controls->Add(this->btn_sortById);
 			this->ui_studentsTable->Controls->Add(this->dt_studentTable);
 			this->ui_studentsTable->Location = System::Drawing::Point(12, 12);
 			this->ui_studentsTable->Name = L"ui_studentsTable";
@@ -222,6 +241,39 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			this->ui_studentsTable->TabIndex = 0;
 			this->ui_studentsTable->TabStop = false;
 			this->ui_studentsTable->Text = L"Students ";
+			// 
+			// btn_sortByGpa
+			// 
+			this->btn_sortByGpa->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->btn_sortByGpa->Location = System::Drawing::Point(639, 680);
+			this->btn_sortByGpa->Name = L"btn_sortByGpa";
+			this->btn_sortByGpa->Size = System::Drawing::Size(220, 30);
+			this->btn_sortByGpa->TabIndex = 3;
+			this->btn_sortByGpa->Text = L"Sort by GPA";
+			this->btn_sortByGpa->UseVisualStyleBackColor = true;
+			this->btn_sortByGpa->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortByGpa_Click);
+			// 
+			// btn_sortByLastName
+			// 
+			this->btn_sortByLastName->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->btn_sortByLastName->Location = System::Drawing::Point(357, 680);
+			this->btn_sortByLastName->Name = L"btn_sortByLastName";
+			this->btn_sortByLastName->Size = System::Drawing::Size(220, 30);
+			this->btn_sortByLastName->TabIndex = 2;
+			this->btn_sortByLastName->Text = L"Sort by Last Name";
+			this->btn_sortByLastName->UseVisualStyleBackColor = true;
+			this->btn_sortByLastName->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortByLastName_Click);
+			// 
+			// btn_sortById
+			// 
+			this->btn_sortById->Anchor = System::Windows::Forms::AnchorStyles::Bottom;
+			this->btn_sortById->Location = System::Drawing::Point(75, 680);
+			this->btn_sortById->Name = L"btn_sortById";
+			this->btn_sortById->Size = System::Drawing::Size(220, 30);
+			this->btn_sortById->TabIndex = 1;
+			this->btn_sortById->Text = L"Sort by Student ID";
+			this->btn_sortById->UseVisualStyleBackColor = true;
+			this->btn_sortById->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortById_Click);
 			// 
 			// dt_studentTable
 			// 
@@ -235,7 +287,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			});
 			this->dt_studentTable->Location = System::Drawing::Point(7, 20);
 			this->dt_studentTable->Name = L"dt_studentTable";
-			this->dt_studentTable->Size = System::Drawing::Size(918, 718);
+			this->dt_studentTable->Size = System::Drawing::Size(918, 645);
 			this->dt_studentTable->TabIndex = 0;
 			// 
 			// col_studentId
@@ -320,6 +372,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			this->btn_addQueue->TabIndex = 15;
 			this->btn_addQueue->Text = L"Add to Queue";
 			this->btn_addQueue->UseVisualStyleBackColor = true;
+			this->btn_addQueue->Click += gcnew System::EventHandler(this, &MainWindow::btn_addQueue_Click);
 			// 
 			// btn_searchBinary
 			// 
@@ -574,6 +627,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			this->qcol_no->HeaderText = L"No";
 			this->qcol_no->Name = L"qcol_no";
 			this->qcol_no->ReadOnly = true;
+			this->qcol_no->Width = 40;
 			// 
 			// qcol_id
 			// 
@@ -593,12 +647,14 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			this->qcol_Course->HeaderText = L"Course";
 			this->qcol_Course->Name = L"qcol_Course";
 			this->qcol_Course->ReadOnly = true;
+			this->qcol_Course->Width = 180;
 			// 
 			// qcol_GPA
 			// 
 			this->qcol_GPA->HeaderText = L"GPA";
 			this->qcol_GPA->Name = L"qcol_GPA";
 			this->qcol_GPA->ReadOnly = true;
+			this->qcol_GPA->Width = 80;
 			// 
 			// MainWindow
 			// 
@@ -660,6 +716,66 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 			}
 		}
 
+		void showSortAlgorithmDialog(int criteria)
+		{
+			Form^ dialog = gcnew Form();
+			dialog->Text = L"Choose Sorting Algorithm";
+			dialog->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			dialog->StartPosition = FormStartPosition::CenterParent;
+			dialog->ClientSize = System::Drawing::Size(260, 145);
+			dialog->MaximizeBox = false;
+			dialog->MinimizeBox = false;
+
+			Button^ bubbleButton = gcnew Button();
+			bubbleButton->Text = L"Bubble Sort";
+			bubbleButton->Location = System::Drawing::Point(25, 12);
+			bubbleButton->Size = System::Drawing::Size(210, 30);
+			bubbleButton->DialogResult = System::Windows::Forms::DialogResult::Yes;
+			dialog->Controls->Add(bubbleButton);
+
+			Button^ selectionButton = gcnew Button();
+			selectionButton->Text = L"Selection Sort";
+			selectionButton->Location = System::Drawing::Point(25, 55);
+			selectionButton->Size = System::Drawing::Size(210, 30);
+			selectionButton->DialogResult = System::Windows::Forms::DialogResult::No;
+			dialog->Controls->Add(selectionButton);
+
+			Button^ mergeButton = gcnew Button();
+			mergeButton->Text = L"Merge Sort";
+			mergeButton->Location = System::Drawing::Point(25, 98);
+			mergeButton->Size = System::Drawing::Size(210, 30);
+			mergeButton->DialogResult = System::Windows::Forms::DialogResult::OK;
+			dialog->Controls->Add(mergeButton);
+
+			System::Windows::Forms::DialogResult result = dialog->ShowDialog(this);
+			delete dialog;
+
+			int algorithm = 0;
+			if (result == System::Windows::Forms::DialogResult::Yes)
+			{
+				algorithm = 1;
+			}
+			else if (result == System::Windows::Forms::DialogResult::No)
+			{
+				algorithm = 2;
+			}
+			else if (result == System::Windows::Forms::DialogResult::OK)
+			{
+				algorithm = 3;
+			}
+			else
+			{
+				return;
+			}
+
+			if (!StudentRecordsCore::sortStudents(*records, criteria, algorithm))
+			{
+				MessageBox::Show(L"There are no students to sort.", L"No Students", MessageBoxButtons::OK, MessageBoxIcon::Information);
+				return;
+			}
+			refreshStudentTable();
+		}
+
 		void refreshRecentlyDeletedTable()
 		{
 			this->dt_recentDeletions->Rows->Clear();
@@ -670,6 +786,22 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 				row[0] = deletedStudents[i].id;
 				row[1] = msclr::interop::marshal_as<String^>(deletedStudents[i].lastName);
 				this->dt_recentDeletions->Rows->Add(row);
+			}
+		}
+
+		void refreshQueueTable()
+		{
+			this->dt_serviceQueue->Rows->Clear();
+			std::vector<StudentRecordsCore::Student> queuedStudents = StudentRecordsCore::getQueuedStudents(*records);
+			for (std::size_t i = 0; i < queuedStudents.size(); ++i)
+			{
+				array<Object^>^ row = gcnew array<Object^>(5);
+				row[0] = static_cast<int>(i + 1);
+				row[1] = queuedStudents[i].id;
+				row[2] = msclr::interop::marshal_as<String^>(queuedStudents[i].lastName);
+				row[3] = msclr::interop::marshal_as<String^>(queuedStudents[i].course);
+				row[4] = queuedStudents[i].gpa;
+				this->dt_serviceQueue->Rows->Add(row);
 			}
 		}
 
@@ -823,6 +955,21 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 		submitCurrentAction();
 	}
 
+	private: System::Void btn_sortById_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		showSortAlgorithmDialog(1);
+	}
+
+	private: System::Void btn_sortByLastName_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		showSortAlgorithmDialog(2);
+	}
+
+	private: System::Void btn_sortByGpa_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		showSortAlgorithmDialog(3);
+	}
+
 	private: System::Void btn_searchLinear_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		searchAlgorithm = 0;
@@ -833,6 +980,24 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ col_GPA;
 	{
 		searchAlgorithm = 1;
 		updateControlsForMode();
+	}
+
+	private: System::Void btn_addQueue_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		int id;
+		if (!Int32::TryParse(this->txt_id->Text->Trim(), id) || id <= 0)
+		{
+			MessageBox::Show(L"Enter a positive numeric student ID to add to the queue.", L"Invalid ID", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+			return;
+		}
+
+		if (!StudentRecordsCore::enqueueStudent(*records, id))
+		{
+			MessageBox::Show(L"No student was found with that ID.", L"Student Not Found", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		refreshQueueTable();
 	}
 
 	private:
