@@ -36,9 +36,13 @@ struct QueueNode {
 
 class DataStore {
 public:
+	// HEAD: first node in the singly linked student list; table traversal starts here.
 	Node* head;
+	// TOP: newest node in the deleted-student stack; table traversal starts here.
 	StackNode* stackTop;
+	// FRONT: first student to remove from the queue; queue table traversal starts here.
 	QueueNode* frontNode;
+	// REAR: last node in the queue; new students are appended after this node.
 	QueueNode* rearNode;
 
 	DataStore() noexcept

@@ -7,6 +7,7 @@ namespace StudentRecordsCore {
 
 inline void pushDeleted(DataStore& store, const Student& student) {
 	StackNode* node = new StackNode(student);
+	// STACK TOP: a new deletion is inserted before the old top (LIFO).
 	node->next = store.stackTop;
 	store.stackTop = node;
 }
@@ -27,6 +28,7 @@ inline bool popDeleted(DataStore& store, Student* removedStudent = nullptr) {
 
 inline std::vector<Student> getDeletedStudents(const DataStore& store) {
 	std::vector<Student> students;
+	// STACK TOP: Recent Deletions starts with the most recently deleted student.
 	const StackNode* current = store.stackTop;
 	while (current != nullptr) {
 		students.push_back(current->data);

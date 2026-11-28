@@ -15,6 +15,7 @@ inline bool addStudent(DataStore& store, const Student& student) {
 	}
 
 	Node* node = new Node(student);
+	// LINKED-LIST HEAD: if the list is empty, this first node becomes head.
 	if (store.head == nullptr) {
 		store.head = node;
 		return true;
@@ -99,6 +100,7 @@ inline bool binarySearch(const DataStore& store, int id, Student& result) {
 
 inline std::vector<Student> findStudentsByLastName(const DataStore& store, const std::string& lastName) {
 	std::vector<Student> matches;
+	// LINKED-LIST HEAD: start searching the student table data from the first node.
 	const Node* current = store.head;
 
 	while (current != nullptr) {
@@ -146,6 +148,7 @@ inline bool deleteStudent(DataStore& store, int id) {
 		return false;
 	}
 
+	// Deletion pushes the node's data onto the stack, making it the new stackTop.
 	pushDeleted(store, current->data);
 	if (previous == nullptr) {
 		store.head = current->next;

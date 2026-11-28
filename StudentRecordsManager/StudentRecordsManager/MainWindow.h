@@ -255,6 +255,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_sortByGpa->TabIndex = 3;
 			this->btn_sortByGpa->Text = L"Sort by GPA";
 			this->btn_sortByGpa->UseVisualStyleBackColor = true;
+			// Button click runs btn_sortByGpa_Click, which sorts and refreshes the student table.
 			this->btn_sortByGpa->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortByGpa_Click);
 			// 
 			// btn_sortByLastName
@@ -266,6 +267,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_sortByLastName->TabIndex = 2;
 			this->btn_sortByLastName->Text = L"Sort by Last Name";
 			this->btn_sortByLastName->UseVisualStyleBackColor = true;
+			// Button click runs btn_sortByLastName_Click, which sorts and refreshes the student table.
 			this->btn_sortByLastName->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortByLastName_Click);
 			// 
 			// btn_sortById
@@ -277,10 +279,12 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_sortById->TabIndex = 1;
 			this->btn_sortById->Text = L"Sort by Student ID";
 			this->btn_sortById->UseVisualStyleBackColor = true;
+			// Button click runs btn_sortById_Click, which sorts and refreshes the student table.
 			this->btn_sortById->Click += gcnew System::EventHandler(this, &MainWindow::btn_sortById_Click);
 			// 
 			// dt_studentTable
 			// 
+			// Main student table: defines the visible grid and the six student-data columns.
 			this->dt_studentTable->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
@@ -378,6 +382,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_removeQueue->TabIndex = 20;
 			this->btn_removeQueue->Text = L"Remove from Queue";
 			this->btn_removeQueue->UseVisualStyleBackColor = true;
+			// Button click removes the front queue entry and refreshes the queue table.
 			this->btn_removeQueue->Click += gcnew System::EventHandler(this, &MainWindow::btn_removeQueue_Click);
 			//
 			// btn_addQueue
@@ -389,6 +394,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_addQueue->TabIndex = 15;
 			this->btn_addQueue->Text = L"Add to Queue";
 			this->btn_addQueue->UseVisualStyleBackColor = true;
+			// Button click adds a student to the queue and refreshes the queue table.
 			this->btn_addQueue->Click += gcnew System::EventHandler(this, &MainWindow::btn_addQueue_Click);
 			// 
 			// btn_searchBinary
@@ -399,6 +405,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_searchBinary->TabIndex = 19;
 			this->btn_searchBinary->Text = L"Binary Search";
 			this->btn_searchBinary->UseVisualStyleBackColor = true;
+			// Button click selects binary search for the next search operation.
 			this->btn_searchBinary->Click += gcnew System::EventHandler(this, &MainWindow::btn_searchBinary_Click);
 			// 
 			// btn_searchLinear
@@ -409,6 +416,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_searchLinear->TabIndex = 18;
 			this->btn_searchLinear->Text = L"Linear Search";
 			this->btn_searchLinear->UseVisualStyleBackColor = true;
+			// Button click selects linear search for the next search operation.
 			this->btn_searchLinear->Click += gcnew System::EventHandler(this, &MainWindow::btn_searchLinear_Click);
 			// 
 			// textBoxSearchLastName
@@ -511,6 +519,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_changeFunction->TabIndex = 7;
 			this->btn_changeFunction->Text = L"Next: Edit";
 			this->btn_changeFunction->UseVisualStyleBackColor = true;
+			// Button click cycles among Add, Edit, Delete, and Search modes.
 			this->btn_changeFunction->Click += gcnew System::EventHandler(this, &MainWindow::btn_changeFunction_Click);
 			// 
 			// btn_deleteRecent
@@ -522,6 +531,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_deleteRecent->TabIndex = 21;
 			this->btn_deleteRecent->Text = L"Delete recent";
 			this->btn_deleteRecent->UseVisualStyleBackColor = true;
+			// Button click removes a recent deletion and refreshes the deletion table.
 			this->btn_deleteRecent->Click += gcnew System::EventHandler(this, &MainWindow::btn_deleteRecent_Click);
 			// 
 			// btn_Submit
@@ -533,6 +543,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_Submit->TabIndex = 6;
 			this->btn_Submit->Text = L"Add";
 			this->btn_Submit->UseVisualStyleBackColor = true;
+			// Main action button calls submitCurrentAction for the currently selected mode.
 			this->btn_Submit->Click += gcnew System::EventHandler(this, &MainWindow::btn_Submit_Click);
 			// 
 			// txt_GPA
@@ -595,6 +606,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			// 
 			// dt_recentDeletions
 			// 
+			// Recent-deletion table: defines the two columns populated by refreshRecentlyDeletedTable().
 			this->dt_recentDeletions->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
@@ -637,6 +649,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			// 
 			// dt_serviceQueue
 			// 
+			// Queue table: defines the columns populated by refreshQueueTable().
 			this->dt_serviceQueue->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
@@ -723,6 +736,8 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 				student.gpa);
 		}
 
+		// Creates one table row from a student and appends it to the main student table.
+		// The array indexes must match the student-table column order: ID, names, course, and GPA.
 		void showStudentRow(const StudentRecordsCore::Student& student)
 		{
 			array<Object^>^ row = gcnew array<Object^>(6);
@@ -735,6 +750,8 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->dt_studentTable->Rows->Add(row);
 		}
 
+		// MAIN LINKED-LIST HEAD: clear the table, then traverse from records->head through next.
+		// This displays every student in order, starting with the first node in the list.
 		void refreshStudentTable()
 		{
 			this->dt_studentTable->Rows->Clear();
@@ -804,6 +821,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			refreshStudentTable();
 		}
 
+		// STACK TOP: refreshes Recent Deletions from stackTop (newest deletion first).
 		void refreshRecentlyDeletedTable()
 		{
 			this->dt_recentDeletions->Rows->Clear();
@@ -817,6 +835,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			}
 		}
 
+		// QUEUE FRONT: refreshes the table from frontNode and follows next until rearNode/NULL.
 		void refreshQueueTable()
 		{
 			this->dt_serviceQueue->Rows->Clear();
@@ -859,6 +878,8 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			return true;
 		}
 
+		// Runs the operation selected by the Add/Edit/Delete/Search mode button.
+		// Successful changes call a table-refresh method so DataGridView immediately shows the new data.
 		void submitCurrentAction()
 		{
 			if (functionMode == 0 || functionMode == 1)
@@ -978,26 +999,31 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			}
 		}
 
+	// Submit button: calls the current Add, Edit, Delete, or Search operation.
 	private: System::Void btn_Submit_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		submitCurrentAction();
 	}
 
+	// Sort buttons: choose sorting criteria and redraw the main table after sorting.
 	private: System::Void btn_sortById_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		showSortAlgorithmDialog(1);
 	}
 
+	// Sort by last name: opens the algorithm choice dialog, then refreshes the student table.
 	private: System::Void btn_sortByLastName_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		showSortAlgorithmDialog(2);
 	}
 
+	// Sort by GPA: opens the algorithm choice dialog, then refreshes the student table.
 	private: System::Void btn_sortByGpa_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		showSortAlgorithmDialog(3);
 	}
 
+	// Search-method buttons: select an algorithm and change the controls for search mode.
 	private: System::Void btn_searchLinear_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		searchAlgorithm = 0;
@@ -1010,6 +1036,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 		updateControlsForMode();
 	}
 
+	// Queue buttons: update the queue and redraw the queue table after each operation.
 	private: System::Void btn_addQueue_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		int id;
@@ -1041,6 +1068,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 		MessageBox::Show(String::Format(L"Student ID {0} has been removed from the queue.", removedStudent.id), L"Student Removed", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 
+	// Recent-deletion button: removes the stack entry and refreshes its table.
 	private: System::Void btn_deleteRecent_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		StudentRecordsCore::Student removedStudent;
@@ -1055,12 +1083,13 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 	}
 
 	private:
+		// Keeps input fields and button labels visible/hidden according to the active mode.
 		void updateControlsForMode()
 		{
 			bool showStudentFields = (functionMode == 0 || functionMode == 1);
 			bool isSearchMode = (functionMode == 3);
 
-			//add and edit
+			// Sdd and edit
 			this->lbl_firstName->Visible = showStudentFields;
 			this->txt_firstName->Visible = showStudentFields;
 			this->lbl_middleInitial->Visible = showStudentFields;
@@ -1072,7 +1101,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->lbl_GPA->Visible = showStudentFields;
 			this->txt_GPA->Visible = showStudentFields;
 
-			//search
+			// Search
 			this->lbl_searchLastName->Visible = isSearchMode;
 			this->textBoxSearchLastName->Visible = isSearchMode;
 			this->btn_searchLinear->Visible = isSearchMode;
@@ -1107,9 +1136,14 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			}
 		}
 
+	// Form load handler: populate every table once when the window opens.
 	private: System::Void MainWindow_Load(System::Object^ sender, System::EventArgs^ e) {
+		refreshStudentTable();
+		refreshRecentlyDeletedTable();
+		refreshQueueTable();
 	}
 
+	// Mode button: cycles Add -> Edit -> Delete -> Search and updates the visible controls.
 	private: System::Void btn_changeFunction_Click(System::Object^ sender, System::EventArgs^ e)
 	{
 		functionMode = (functionMode + 1) % 4;
