@@ -27,7 +27,7 @@ inline bool compareStudents(const Student& first, const Student& second, int cri
 	case 2:
 		return first.lastName > second.lastName;
 	case 3:
-		return first.gpa > second.gpa;
+		return first.gpa < second.gpa;
 	default:
 		return false;
 	}

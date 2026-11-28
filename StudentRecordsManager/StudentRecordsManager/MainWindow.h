@@ -69,6 +69,7 @@ namespace StudentRecordsManager {
 	private: System::Windows::Forms::TextBox^ txt_firstName;
 
 	private: System::Windows::Forms::Button^ btn_changeFunction;
+	private: System::Windows::Forms::Button^ btn_deleteRecent;
 	private: System::Windows::Forms::Button^ btn_Submit;
 	private: System::Windows::Forms::Button^ btn_searchLinear;
 	private: System::Windows::Forms::Button^ btn_searchBinary;
@@ -94,6 +95,7 @@ namespace StudentRecordsManager {
 
 
 	private: System::Windows::Forms::Button^ btn_addQueue;
+	private: System::Windows::Forms::Button^ btn_removeQueue;
 
 
 
@@ -189,6 +191,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->col_GPA = (gcnew System::Windows::Forms::DataGridViewTextBoxColumn());
 			this->ui_controls = (gcnew System::Windows::Forms::GroupBox());
 			this->btn_addQueue = (gcnew System::Windows::Forms::Button());
+			this->btn_removeQueue = (gcnew System::Windows::Forms::Button());
 			this->btn_searchBinary = (gcnew System::Windows::Forms::Button());
 			this->btn_searchLinear = (gcnew System::Windows::Forms::Button());
 			this->textBoxSearchLastName = (gcnew System::Windows::Forms::TextBox());
@@ -201,6 +204,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->lbl_middleInitial = (gcnew System::Windows::Forms::Label());
 			this->lbl_firstName = (gcnew System::Windows::Forms::Label());
 			this->btn_changeFunction = (gcnew System::Windows::Forms::Button());
+			this->btn_deleteRecent = (gcnew System::Windows::Forms::Button());
 			this->btn_Submit = (gcnew System::Windows::Forms::Button());
 			this->txt_GPA = (gcnew System::Windows::Forms::TextBox());
 			this->txt_id = (gcnew System::Windows::Forms::TextBox());
@@ -337,6 +341,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->ui_controls->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Bottom)
 				| System::Windows::Forms::AnchorStyles::Left)
 				| System::Windows::Forms::AnchorStyles::Right));
+			this->ui_controls->Controls->Add(this->btn_removeQueue);
 			this->ui_controls->Controls->Add(this->btn_addQueue);
 			this->ui_controls->Controls->Add(this->btn_searchBinary);
 			this->ui_controls->Controls->Add(this->btn_searchLinear);
@@ -349,6 +354,7 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->ui_controls->Controls->Add(this->lbl_lastName);
 			this->ui_controls->Controls->Add(this->lbl_middleInitial);
 			this->ui_controls->Controls->Add(this->lbl_firstName);
+			this->ui_controls->Controls->Add(this->btn_deleteRecent);
 			this->ui_controls->Controls->Add(this->btn_changeFunction);
 			this->ui_controls->Controls->Add(this->btn_Submit);
 			this->ui_controls->Controls->Add(this->txt_GPA);
@@ -362,7 +368,18 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->ui_controls->TabIndex = 1;
 			this->ui_controls->TabStop = false;
 			this->ui_controls->Text = L"Add Student";
-			// 
+			//
+			// btn_removeQueue
+			//
+			this->btn_removeQueue->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->btn_removeQueue->Location = System::Drawing::Point(385, 216);
+			this->btn_removeQueue->Name = L"btn_removeQueue";
+			this->btn_removeQueue->Size = System::Drawing::Size(140, 23);
+			this->btn_removeQueue->TabIndex = 20;
+			this->btn_removeQueue->Text = L"Remove from Queue";
+			this->btn_removeQueue->UseVisualStyleBackColor = true;
+			this->btn_removeQueue->Click += gcnew System::EventHandler(this, &MainWindow::btn_removeQueue_Click);
+			//
 			// btn_addQueue
 			// 
 			this->btn_addQueue->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
@@ -495,6 +512,17 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 			this->btn_changeFunction->Text = L"Next: Edit";
 			this->btn_changeFunction->UseVisualStyleBackColor = true;
 			this->btn_changeFunction->Click += gcnew System::EventHandler(this, &MainWindow::btn_changeFunction_Click);
+			// 
+			// btn_deleteRecent
+			// 
+			this->btn_deleteRecent->Anchor = static_cast<System::Windows::Forms::AnchorStyles>((System::Windows::Forms::AnchorStyles::Top | System::Windows::Forms::AnchorStyles::Right));
+			this->btn_deleteRecent->Location = System::Drawing::Point(283, 216);
+			this->btn_deleteRecent->Name = L"btn_deleteRecent";
+			this->btn_deleteRecent->Size = System::Drawing::Size(95, 23);
+			this->btn_deleteRecent->TabIndex = 21;
+			this->btn_deleteRecent->Text = L"Delete recent";
+			this->btn_deleteRecent->UseVisualStyleBackColor = true;
+			this->btn_deleteRecent->Click += gcnew System::EventHandler(this, &MainWindow::btn_deleteRecent_Click);
 			// 
 			// btn_Submit
 			// 
@@ -998,6 +1026,32 @@ private: System::Windows::Forms::DataGridViewTextBoxColumn^ qcol_GPA;
 		}
 
 		refreshQueueTable();
+	}
+
+	private: System::Void btn_removeQueue_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		StudentRecordsCore::Student removedStudent;
+		if (!StudentRecordsCore::dequeueStudent(*records, &removedStudent))
+		{
+			MessageBox::Show(L"The student service queue is empty.", L"Queue Empty", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		refreshQueueTable();
+		MessageBox::Show(String::Format(L"Student ID {0} has been removed from the queue.", removedStudent.id), L"Student Removed", MessageBoxButtons::OK, MessageBoxIcon::Information);
+	}
+
+	private: System::Void btn_deleteRecent_Click(System::Object^ sender, System::EventArgs^ e)
+	{
+		StudentRecordsCore::Student removedStudent;
+		if (!StudentRecordsCore::popDeleted(*records, &removedStudent))
+		{
+			MessageBox::Show(L"There are no recently deleted students to remove.", L"No Recent Deletions", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			return;
+		}
+
+		refreshRecentlyDeletedTable();
+		MessageBox::Show(String::Format(L"Student ID {0} was removed from Recent Deletions.", removedStudent.id), L"Recent Deletion Removed", MessageBoxButtons::OK, MessageBoxIcon::Information);
 	}
 
 	private:
